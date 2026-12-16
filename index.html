@@ -69,8 +69,54 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch
 #final{display:none;margin-top:8px}
 #final h2{color:var(--teal)}
 footer{text-align:center;padding:0 20px 60px;color:var(--mute);font-size:15px}
-canvas{position:fixed;inset:0;pointer-events:none;z-index:9}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#cv{position:fixed;inset:0;pointer-events:none;z-index:9}
+
+/* beijômetro */
+.kiss{text-align:center}
+.kissBtn{width:150px;height:150px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ff7aa2,var(--red) 60%,#8d1230);font-size:64px;box-shadow:0 0 0 0 rgba(238,43,82,.6);animation:pulsa 1.6s infinite;transition:transform .1s}
+.kissBtn:active{transform:scale(.92)}
+@keyframes pulsa{70%{box-shadow:0 0 0 22px rgba(238,43,82,0)}100%{box-shadow:0 0 0 0 rgba(238,43,82,0)}}
+.kissN{font:400 clamp(36px,10vw,56px) Bungee;color:var(--amber);margin-top:18px}
+.kissMsg{color:var(--mute);min-height:1.6em}
+.heart{position:fixed;pointer-events:none;z-index:10;font-size:26px;animation:sobe 1.5s ease-out forwards}
+@keyframes sobe{to{transform:translate(var(--dx),-180px) scale(1.5) rotate(var(--rot));opacity:0}}
+
+/* quiz */
+.quiz{background:var(--bg2);border:1px solid #4a1a2f;border-radius:16px;padding:24px 18px}
+.quiz .q{font:400 clamp(18px,5vw,22px) Bungee;margin-bottom:16px}
+.quiz .prog{color:var(--mute);font-size:15px;margin-bottom:6px}
+.opts{display:grid;gap:10px}
+.opts button{background:var(--bg);color:var(--bone);border:2px solid #4a1a2f;border-radius:10px;padding:12px 16px;text-align:left}
+@media(hover:hover){.opts button:not(:disabled):hover{border-color:var(--amber)}}
+.opts button.ok{border-color:var(--teal);background:rgba(45,212,191,.15)}
+.opts button.no{border-color:var(--red);background:rgba(238,43,82,.15)}
+.opts button:disabled{cursor:default}
+.fb{min-height:1.6em;margin-top:14px;color:var(--amber)}
+.nx{margin-top:12px;background:var(--amber);color:var(--bg);border:0;border-radius:8px;padding:10px 20px;font:400 16px Bungee;display:none}
+
+/* vales */
+.vales{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.vale{position:relative;height:140px;border:2px dashed var(--amber);border-radius:12px;background:var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;gap:8px}
+.vale p{font-weight:700;line-height:1.3}
+.vale .res{background:var(--teal);color:var(--bg);border:0;border-radius:99px;padding:4px 14px;font-size:14px;font-weight:700;visibility:hidden}
+.vale.aberto .res{visibility:visible}
+.vale.usado{opacity:.55}
+.vale.usado .res{background:transparent;color:var(--teal);cursor:default}
+.raspa{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);border-radius:12px;touch-action:none;cursor:crosshair;transition:opacity .4s}
+
+/* carta */
+.envWrap{display:flex;flex-direction:column;align-items:center}
+.env{position:relative;width:min(300px,86vw);height:190px;background:#e9d3c9;border:0;border-radius:8px;perspective:800px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.env::after{content:"";position:absolute;inset:0;border-radius:8px;background:linear-gradient(to top right,#f3e0d8 50%,transparent 50%) left/50% 100% no-repeat,linear-gradient(to top left,#f3e0d8 50%,transparent 50%) right/50% 100% no-repeat}
+.flap{position:absolute;left:0;right:0;top:0;height:110px;background:#d9bcb0;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s;z-index:2}
+.selo{position:absolute;left:50%;top:84px;transform:translate(-50%,-50%);z-index:3;font-size:34px;transition:opacity .3s}
+.env.aberta .flap{transform:rotateX(180deg);z-index:0}
+.env.aberta .selo{opacity:0}
+.carta{display:none;margin-top:24px;background:var(--bone);color:var(--bg);border-radius:10px;padding:24px 20px;width:100%;white-space:pre-line;min-height:120px;font-size:17px}
+.carta.on{display:block}
+.cur::after{content:"▍";animation:pisca 1s steps(1) infinite}
+@keyframes pisca{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.kissBtn{animation:none}}
 </style>
 </head>
 <body>
@@ -78,9 +124,9 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:9}
 <header class="hero">
   <p class="sub" style="margin:0">dia 16 de agosto de 2026, Floriano – PI</p>
   <h1 id="titulo">Feliz mêsversário, meu amor</h1>
-  <div class="big"><span id="meses">0</span><small id="mesesLabel">meses de namoro</small></div>
+  <div class="big" id="bigN" title="toque aqui"><span id="meses">5</span><small id="mesesLabel">meses de namoro</small></div>
   <div class="clock" aria-live="off">
-    <div><b id="d">0</b><span>dias</span></div>
+    <div><b id="d">0</b><span>dias juntos</span></div>
     <div><b id="h">0</b><span>horas</span></div>
     <div><b id="m">0</b><span>minutos</span></div>
     <div><b id="s">0</b><span>segundos</span></div>
@@ -103,6 +149,33 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:9}
   <p class="count" id="count"></p>
 </section>
 
+<section class="kiss">
+  <h2>Beijômetro</h2>
+  <p class="sub">Cada toque é um beijo meu. Pode mandar quantos quiser.</p>
+  <button class="kissBtn" id="kissBtn" aria-label="Mandar um beijo">💋</button>
+  <div class="kissN" id="kissN">0</div>
+  <p class="kissMsg" id="kissMsg">beijos mandados</p>
+</section>
+
+<section>
+  <h2>Quanto você me conhece?</h2>
+  <p class="sub">Um quiz rapidinho sobre a nossa história. Valendo muitos beijos.</p>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<section>
+  <h2>Vales do namorado</h2>
+  <p class="sub">Raspe com o dedo para descobrir. Cada vale pode ser resgatado comigo quando você quiser.</p>
+  <div class="vales" id="vales"></div>
+</section>
+
+<section class="envWrap">
+  <h2>Uma carta pra você</h2>
+  <p class="sub">Toque no envelope.</p>
+  <button class="env" id="env" aria-label="Abrir carta"><span class="flap"></span><span class="selo">❤️</span></button>
+  <div class="carta" id="carta" aria-live="polite"></div>
+</section>
+
 <div class="ask">
   <h2>Posso pedir mais um mês?</h2>
   <p class="sub" style="margin:0">Sem pressão. Mas a resposta certa é uma só.</p>
@@ -123,6 +196,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:9}
 /* ====== EDITE AQUI ====== */
 const NOME = "";          // ex.: "Maria". Deixe vazio para usar "meu amor"
 const INICIO = new Date(2026, 7, 16); // 16/08/2026 (mês começa em 0)
+const MESES = 5;          // número de meses mostrado no topo
 const FAIXAS = [
   ["Faixa 1: Carnaval", "Fevereiro de 2026",
    "Foi no carnaval que eu te vi pela primeira vez. Eu ainda não sabia, mas ali começou tudo."],
@@ -143,6 +217,19 @@ const MOTIVOS = [
   "Você teve coragem de dar o primeiro beijo",
   "Porque com você tudo é mais leve"
 ];
+const PERGUNTAS = [
+  ["Onde eu te vi pela primeira vez?", ["No carnaval", "Num show em Floriano", "No aniversário de Angical"], 0],
+  ["Quem deu o primeiro beijo?", ["Eu, claro (Guilherme)", "Você (Cecília)", "Foi ao mesmo tempo"], 1],
+  ["Onde foi o nosso primeiro beijo?", ["Floriano", "Teresina", "Angical do Piauí"], 2],
+  ["Qual banda o cover tocava quando a gente oficializou?", ["Linkin Park", "System of a Down", "Metallica"], 1],
+  ["Que dia do mês é o nosso dia?", ["Dia 24", "Dia 1", "Dia 16"], 2]
+];
+const VALES = [
+  "Vale um abraço demorado",
+  "Vale escolher o filme (sem reclamação)",
+  "Vale um beijo gostoso"
+];
+const CARTA = "Meu amor,\n\nCinco meses atrás, no meio da muvuca de um show, você virou minha namorada. Desde então cada dia ficou mais bonito.\n\nObrigado por ser a minha pessoa, por me fazer rir, por me deixar ser eu mesmo. Eu escolheria você de novo em todos os carnavais, em todos os shows, em todas as vidas.\n\nCom todo o meu amor,\nseu namorado ❤️";
 const FINAL = "Obrigado por mais este mês. Eu te amo Cecília, e vou te amar em todos os próximos. ❤️";
 /* ======================== */
 
@@ -153,12 +240,9 @@ $("fraseFinal").textContent = FINAL;
 
 function tick() {
   const n = new Date();
-  let m = (n.getFullYear() - INICIO.getFullYear()) * 12 + n.getMonth() - INICIO.getMonth();
-  let a = new Date(INICIO); a.setMonth(INICIO.getMonth() + m);
-  if (a > n) { m--; a = new Date(INICIO); a.setMonth(INICIO.getMonth() + m); }
-  const r = n - a;
-  $("meses").textContent = m;
-  $("mesesLabel").textContent = m === 1 ? "mês de namoro" : "meses de namoro";
+  const r = Math.max(0, n - INICIO);
+  $("meses").textContent = MESES;
+  $("mesesLabel").textContent = MESES === 1 ? "mês de namoro" : "meses de namoro";
   $("d").textContent = Math.floor(r / 864e5);
   $("h").textContent = pad(Math.floor(r / 36e5) % 24);
   $("m").textContent = pad(Math.floor(r / 6e4) % 60);
@@ -231,6 +315,176 @@ $("sim").onclick = () => {
   $("final").style.display = "block";
   confete(220);
 };
+
+/* corações flutuantes */
+function coracoes(x, y, q) {
+  const tipos = ["❤️", "💖", "💘", "💕", "💋"];
+  for (let i = 0; i < q; i++) {
+    const h = document.createElement("span");
+    h.className = "heart";
+    h.textContent = tipos[Math.floor(Math.random() * tipos.length)];
+    h.style.left = (x - 13 + Math.random() * 20 - 10) + "px";
+    h.style.top = (y - 13) + "px";
+    h.style.setProperty("--dx", (Math.random() * 140 - 70) + "px");
+    h.style.setProperty("--rot", (Math.random() * 60 - 30) + "deg");
+    h.style.animationDelay = (i * 60) + "ms";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 1600 + i * 60);
+  }
+}
+$("bigN").addEventListener("click", e => coracoes(e.clientX, e.clientY, 6));
+
+/* beijômetro */
+const guarda = {
+  get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+let beijos = guarda.get("beijos", 0);
+const marcos = { 10: "Dez beijos! Já tô ficando vermelho.", 50: "Cinquenta! Isso é amor ou é vício?", 100: "CEM BEIJOS! Pode cobrar todos pessoalmente.", 500: "500… você é oficialmente a campeã do beijômetro." };
+function mostraBeijos(extra) {
+  $("kissN").textContent = beijos;
+  $("kissMsg").textContent = extra || (beijos === 1 ? "beijo mandado" : "beijos mandados");
+}
+mostraBeijos();
+$("kissBtn").addEventListener("click", e => {
+  beijos++; guarda.set("beijos", beijos);
+  const r = e.currentTarget.getBoundingClientRect();
+  coracoes(r.left + r.width / 2, r.top + r.height / 3, 4);
+  if (marcos[beijos]) { mostraBeijos(marcos[beijos]); confete(90); }
+  else mostraBeijos();
+});
+
+/* quiz */
+let qi = 0, acertos = 0;
+function pergunta() {
+  const qz = $("quiz");
+  if (qi >= PERGUNTAS.length) {
+    const tot = PERGUNTAS.length;
+    const msg = acertos === tot ? "Gabaritou! Você conhece a gente de cor. 🏆"
+      : acertos >= tot - 2 ? "Quase perfeito! Te dou desconto em beijos."
+      : "Hmm… vamos ter que reviver tudo de novo, só pra você decorar. 😏";
+    qz.innerHTML = '<p class="q"></p><p class="fb"></p><button class="nx" style="display:inline-block">Jogar de novo</button>';
+    qz.querySelector(".q").textContent = acertos + " de " + tot + " acertos";
+    qz.querySelector(".fb").textContent = msg;
+    qz.querySelector(".nx").onclick = () => { qi = 0; acertos = 0; pergunta(); };
+    if (acertos === tot) confete(160);
+    return;
+  }
+  const [q, ops, certa] = PERGUNTAS[qi];
+  qz.innerHTML = '<p class="prog"></p><p class="q"></p><div class="opts"></div><p class="fb" aria-live="polite"></p><button class="nx">Próxima</button>';
+  qz.querySelector(".prog").textContent = "Pergunta " + (qi + 1) + " de " + PERGUNTAS.length;
+  qz.querySelector(".q").textContent = q;
+  const box = qz.querySelector(".opts"), fb = qz.querySelector(".fb"), nx = qz.querySelector(".nx");
+  ops.forEach((o, i) => {
+    const b = document.createElement("button");
+    b.textContent = o;
+    b.onclick = () => {
+      box.querySelectorAll("button").forEach((x, j) => { x.disabled = true; if (j === certa) x.classList.add("ok"); });
+      if (i === certa) {
+        acertos++;
+        fb.textContent = ["Isso!", "Acertou!", "Sabia que você lembrava!", "Perfeito!"][Math.floor(Math.random() * 4)];
+        const r = b.getBoundingClientRect(); coracoes(r.left + r.width / 2, r.top, 5);
+      } else { b.classList.add("no"); fb.textContent = "Errou… mas eu te perdoo. 😅"; }
+      nx.textContent = qi === PERGUNTAS.length - 1 ? "Ver resultado" : "Próxima";
+      nx.style.display = "inline-block"; nx.focus({ preventScroll: true });
+    };
+    box.appendChild(b);
+  });
+  nx.onclick = () => { qi++; pergunta(); };
+}
+pergunta();
+
+/* vales (raspadinha) */
+const estadoVales = guarda.get("vales2", {});
+const embaralhados = VALES.slice();
+for (let k = embaralhados.length - 1; k > 0; k--) {
+  const j = Math.floor(Math.random() * (k + 1));
+  [embaralhados[k], embaralhados[j]] = [embaralhados[j], embaralhados[k]];
+}
+embaralhados.forEach(t => {
+  const v = document.createElement("div");
+  v.className = "vale";
+  v.innerHTML = '<p></p><button class="res">Resgatar</button>';
+  v.querySelector("p").textContent = t;
+  const res = v.querySelector(".res");
+  const salva = () => guarda.set("vales2", estadoVales);
+  const marcaUsado = () => { v.classList.add("usado"); res.textContent = "Resgatado ✓"; res.disabled = true; };
+  res.onclick = () => {
+    estadoVales[t] = "usado"; salva(); marcaUsado();
+    const r = res.getBoundingClientRect(); coracoes(r.left + r.width / 2, r.top, 6);
+  };
+  $("vales").appendChild(v);
+  if (estadoVales[t]) { v.classList.add("aberto"); if (estadoVales[t] === "usado") marcaUsado(); return; }
+
+  const c = document.createElement("canvas");
+  c.className = "raspa";
+  c.setAttribute("aria-label", "Raspe para revelar o vale");
+  v.appendChild(c);
+  const g = c.getContext("2d");
+  let raspado = false, desenhando = false, ult = null, n = 0;
+  const pinta = () => {
+    const dpr = devicePixelRatio || 1;
+    c.width = c.offsetWidth * dpr; c.height = c.offsetHeight * dpr;
+    const gr = g.createLinearGradient(0, 0, c.width, c.height);
+    gr.addColorStop(0, "#ee2b52"); gr.addColorStop(1, "#8d1230");
+    g.fillStyle = gr; g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = "rgba(255,255,255,.12)";
+    for (let k = 0; k < 40; k++) g.fillRect(Math.random() * c.width, Math.random() * c.height, 3 * dpr, 3 * dpr);
+    g.fillStyle = "#f8ebe5"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.font = (16 * dpr) + "px Bungee, Impact, sans-serif";
+    g.fillText("RASPE AQUI ✨", c.width / 2, c.height / 2);
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(pinta);
+  const pos = e => {
+    const r = c.getBoundingClientRect();
+    return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height];
+  };
+  const risca = e => {
+    if (!desenhando || raspado) return;
+    const [x, y] = pos(e);
+    g.globalCompositeOperation = "destination-out";
+    g.lineCap = "round"; g.lineWidth = 34 * (devicePixelRatio || 1);
+    g.beginPath(); g.moveTo(...(ult || [x, y])); g.lineTo(x, y); g.stroke();
+    ult = [x, y];
+    if (++n % 12 === 0) confere();
+  };
+  const confere = () => {
+    const d = g.getImageData(0, 0, c.width, c.height).data;
+    let vazio = 0;
+    for (let k = 3; k < d.length; k += 64) if (d[k] === 0) vazio++;
+    if (vazio / (d.length / 64) > .5) revela();
+  };
+  const revela = () => {
+    if (raspado) return;
+    raspado = true; c.style.opacity = 0; setTimeout(() => c.remove(), 400);
+    v.classList.add("aberto"); estadoVales[t] = "aberto"; salva();
+    const r = v.getBoundingClientRect(); coracoes(r.left + r.width / 2, r.top + r.height / 2, 5);
+  };
+  c.addEventListener("pointerdown", e => { desenhando = true; ult = null; c.setPointerCapture(e.pointerId); risca(e); });
+  c.addEventListener("pointermove", risca);
+  c.addEventListener("pointerup", () => { desenhando = false; if (!raspado) confere(); });
+  c.addEventListener("pointercancel", () => { desenhando = false; });
+  c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") revela(); });
+  c.tabIndex = 0;
+});
+
+/* carta */
+let cartaAberta = false;
+$("env").addEventListener("click", () => {
+  if (cartaAberta) return;
+  cartaAberta = true;
+  $("env").classList.add("aberta");
+  const el = $("carta");
+  setTimeout(() => {
+    el.classList.add("on", "cur");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = CARTA; el.classList.remove("cur"); return; }
+    let k = 0;
+    const t = setInterval(() => {
+      el.textContent = CARTA.slice(0, ++k);
+      if (k >= CARTA.length) { clearInterval(t); el.classList.remove("cur"); confete(60); }
+    }, 35);
+  }, 600);
+});
 
 /* confete */
 const cv = $("cv"), ctx = cv.getContext("2d");
