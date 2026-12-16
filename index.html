@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a0711">
+<title>Feliz mêsversário, meu amor</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a0711;--bg2:#2a0b1b;--red:#ee2b52;--amber:#ffb347;--bone:#f8ebe5;--mute:#c9a9b2;--teal:#2dd4bf}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--bone);font:18px/1.6 Karla,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,.big{font-family:Bungee,Impact,sans-serif;font-weight:400;line-height:1.05}
+section{padding:72px 20px;max-width:760px;margin:0 auto}
+h2{font-size:clamp(28px,6vw,44px);margin-bottom:12px;color:var(--amber)}
+.sub{color:var(--mute);margin-bottom:32px}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+
+/* palco */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;position:relative;
+ background:radial-gradient(ellipse 60% 45% at 50% 0,rgba(238,43,82,.55),transparent 70%),var(--bg)}
+.hero h1{font-size:clamp(24px,7.5vw,56px);max-width:14em;overflow-wrap:break-word}
+.big{font-size:clamp(96px,28vw,220px);color:var(--red);text-shadow:0 0 40px rgba(238,43,82,.6);margin:8px 0 0}
+.big small{display:block;line-height:1.3;font-size:.2em;color:var(--bone);text-shadow:none;margin-top:-.4em}
+.clock{display:flex;gap:10px;margin:28px 0 8px;flex-wrap:wrap;justify-content:center}
+.clock div{min-width:62px}
+.clock b{display:block;font:400 clamp(24px,8vw,30px) Bungee;color:var(--amber)}
+.clock span{font-size:14px;color:var(--mute)}
+.today{margin-top:12px;padding:8px 18px;border:2px solid var(--teal);color:var(--teal);border-radius:99px;font-weight:700;display:none}
+.go{margin-top:32px;background:var(--red);color:#fff;border:0;padding:14px 28px;font:400 18px Bungee;border-radius:6px;box-shadow:0 6px 0 #8d1230;transition:transform .1s,box-shadow .1s}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #8d1230}
+
+/* setlist */
+.set{list-style:none;padding:0;border-left:3px dashed var(--red);margin-left:10px}
+.set li{margin:0 0 18px 24px;position:relative}
+.set li::before{content:"";position:absolute;left:-35px;top:18px;width:15px;height:15px;border-radius:50%;background:var(--red);border:3px solid var(--bg)}
+.set button{width:100%;text-align:left;background:var(--bg2);color:var(--bone);border:1px solid #4a1a2f;border-radius:10px;padding:14px 18px}
+@media(hover:hover){.set button:hover{border-color:var(--red)}}
+.set strong{display:block;overflow-wrap:break-word;font:400 clamp(16px,5vw,20px) Bungee;color:var(--bone)}
+.set em{font-style:normal;font-size:15px;color:var(--amber)}
+.set .t{display:block;max-height:0;overflow:hidden;transition:max-height .4s ease;color:var(--mute)}
+.set li.open .t{max-height:700px;margin-top:10px}
+.set li.open button{border-color:var(--amber)}
+
+/* motivos */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.card{display:block;width:100%;perspective:700px;background:none;border:0;padding:0;position:relative}
+.card::before{content:"";display:block;padding-top:100%}
+.card i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:12px;padding:12px;font-style:normal;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:transform .5s}
+.card{position:relative}
+.card .f{background:var(--red);font-size:48px}
+.card .b{background:var(--bone);color:var(--bg);font-size:14px;line-height:1.35;text-align:center;font-weight:700;transform:rotateY(180deg)}
+.card.on .f{transform:rotateY(180deg)}
+.card.on .b{transform:rotateY(0)}
+.count{margin-top:16px;color:var(--mute)}
+
+/* pergunta */
+.ask{text-align:center;background:var(--bg2);border-radius:16px;margin:0 auto 80px;padding:40px 16px;width:calc(100% - 32px);max-width:720px}
+.ask h2{color:var(--bone)}
+.btns{position:relative;height:150px;margin-top:24px}
+.btns button{position:absolute;top:30px;border:0;border-radius:8px;padding:14px 22px;font:400 18px Bungee;white-space:nowrap}
+#sim{right:calc(50% + 10px);background:var(--teal);color:var(--bg);font-size:22px}
+#nao{left:calc(50% + 10px);background:#4a1a2f;color:var(--bone);transition:left .25s,top .25s}
+#final{display:none;margin-top:8px}
+#final h2{color:var(--teal)}
+footer{text-align:center;padding:0 20px 60px;color:var(--mute);font-size:15px}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:9}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="sub" style="margin:0">dia 16 de agosto de 2026, Floriano – PI</p>
+  <h1 id="titulo">Feliz mêsversário, meu amor</h1>
+  <div class="big"><span id="meses">0</span><small id="mesesLabel">meses de namoro</small></div>
+  <div class="clock" aria-live="off">
+    <div><b id="d">0</b><span>dias</span></div>
+    <div><b id="h">0</b><span>horas</span></div>
+    <div><b id="m">0</b><span>minutos</span></div>
+    <div><b id="s">0</b><span>segundos</span></div>
+  </div>
+  <p class="sub" style="margin:0">…e contando, desde que você disse sim.</p>
+  <div class="today" id="today">Hoje é dia 16: nosso dia!</div>
+  <button class="go" onclick="document.getElementById('historia').scrollIntoView()">Ver nossa história</button>
+</header>
+
+<section id="historia">
+  <h2>Nosso setlist</h2>
+  <p class="sub">Toque em cada faixa para abrir.</p>
+  <ol class="set" id="set"></ol>
+</section>
+
+<section>
+  <h2>Motivos para te amar</h2>
+  <p class="sub">Vire as cartas. Tem coisa que eu só sei dizer assim.</p>
+  <div class="grid" id="grid"></div>
+  <p class="count" id="count"></p>
+</section>
+
+<div class="ask">
+  <h2>Posso pedir mais um mês?</h2>
+  <p class="sub" style="margin:0">Sem pressão. Mas a resposta certa é uma só.</p>
+  <div class="btns" id="btns">
+    <button id="sim">Sim!</button>
+    <button id="nao">Não</button>
+  </div>
+  <div id="final">
+    <h2>Eu sabia! 🎉</h2>
+    <p id="fraseFinal"></p>
+  </div>
+</div>
+
+<footer>Feito com carinho por quem passou o ano todo pensando em você.</footer>
+<canvas id="cv"></canvas>
+
+<script>
+/* ====== EDITE AQUI ====== */
+const NOME = "";          // ex.: "Maria". Deixe vazio para usar "meu amor"
+const INICIO = new Date(2026, 7, 16); // 16/08/2026 (mês começa em 0)
+const FAIXAS = [
+  ["Faixa 1: Carnaval", "Fevereiro de 2026",
+   "Foi no carnaval que eu te vi pela primeira vez. Eu ainda não sabia, mas ali começou tudo."],
+  ["Faixa 2: O ano todo", "De março a julho",
+   "Passei meses pensando em você. Cada dia era uma desculpa nova para lembrar do seu sorriso e torcer por uma chance."],
+  ["Faixa 3: Angical do Piauí", "24 de julho de 2026",
+   "No aniversário de Angical do Piauí, você teve a iniciativa e me deu o nosso primeiro beijo. Eu ainda estava me preparando para ter coragem, e você foi lá e resolveu tudo."],
+  ["Faixa 4: Floriano", "16 de agosto de 2026",
+   "Show do Fuck the System, cover de System of a Down, no meio da muvuca. Foi ali que a gente oficializou: você virou minha namorada, e o melhor show da minha vida passou a ser o depois."],
+  ["Faixa 5: Até hoje", "Agora",
+   "Cada mês com você tem sido melhor que o anterior. E ainda tem muita música boa pela frente."]
+];
+const MOTIVOS = [
+  "Seu sorriso que me desarma",
+  "Do jeito que você me faz rir",
+  "Você me faz sentir em casa",
+  "Sua companhia faz qualquer rolê valer a pena",
+  "Você teve coragem de dar o primeiro beijo",
+  "Porque com você tudo é mais leve"
+];
+const FINAL = "Obrigado por mais este mês. Eu te amo Cecília, e vou te amar em todos os próximos. ❤️";
+/* ======================== */
+
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+if (NOME) $("titulo").textContent = "Feliz mêsversário, " + NOME;
+$("fraseFinal").textContent = FINAL;
+
+function tick() {
+  const n = new Date();
+  let m = (n.getFullYear() - INICIO.getFullYear()) * 12 + n.getMonth() - INICIO.getMonth();
+  let a = new Date(INICIO); a.setMonth(INICIO.getMonth() + m);
+  if (a > n) { m--; a = new Date(INICIO); a.setMonth(INICIO.getMonth() + m); }
+  const r = n - a;
+  $("meses").textContent = m;
+  $("mesesLabel").textContent = m === 1 ? "mês de namoro" : "meses de namoro";
+  $("d").textContent = Math.floor(r / 864e5);
+  $("h").textContent = pad(Math.floor(r / 36e5) % 24);
+  $("m").textContent = pad(Math.floor(r / 6e4) % 60);
+  $("s").textContent = pad(Math.floor(r / 1e3) % 60);
+  $("today").style.display = n.getDate() === INICIO.getDate() ? "inline-block" : "none";
+}
+tick(); setInterval(tick, 1000);
+
+/* setlist */
+FAIXAS.forEach(([t, d, txt]) => {
+  const li = document.createElement("li");
+  li.innerHTML = '<button aria-expanded="false"><strong></strong><em></em><span class="t"></span></button>';
+  const b = li.firstChild;
+  b.querySelector("strong").textContent = t;
+  b.querySelector("em").textContent = d;
+  b.querySelector(".t").textContent = txt;
+  b.onclick = () => { const o = li.classList.toggle("open"); b.setAttribute("aria-expanded", o); };
+  $("set").appendChild(li);
+});
+
+/* cartas */
+let virados = 0;
+MOTIVOS.forEach(t => {
+  const c = document.createElement("button");
+  c.className = "card";
+  c.innerHTML = '<i class="f">❤️</i><i class="b"></i>';
+  c.querySelector(".b").textContent = t;
+  c.onclick = () => {
+    if (!c.classList.contains("on")) {
+      c.classList.add("on");
+      virados++;
+      if (virados === MOTIVOS.length) {
+        $("count").textContent = "E ainda faltam mil motivos. Eu te conto um por dia.";
+        confete(80);
+      }
+    }
+  };
+  $("grid").appendChild(c);
+});
+$("count").textContent = "Cartas viradas: 0 de " + MOTIVOS.length;
+document.querySelectorAll(".card").forEach(c => c.addEventListener("click", () => {
+  if (virados < MOTIVOS.length) $("count").textContent = "Cartas viradas: " + virados + " de " + MOTIVOS.length;
+}));
+
+/* botão "Não" que foge */
+const nao = $("nao"), box = $("btns");
+const falas = ["Não", "Certeza?", "Pensa bem…", "Vai, clica Sim"];
+const simB = $("sim");
+let fugas = 0;
+function foge() {
+  nao.textContent = falas[Math.min(++fugas, falas.length - 1)];
+  const w = Math.max(0, box.clientWidth - nao.offsetWidth);
+  const h = Math.max(0, box.clientHeight - nao.offsetHeight);
+  let x = 0, y = 0;
+  for (let i = 0; i < 15; i++) {
+    x = Math.random() * w; y = Math.random() * h;
+    const bate = x < simB.offsetLeft + simB.offsetWidth + 8 && x + nao.offsetWidth > simB.offsetLeft - 8 &&
+                 y < simB.offsetTop + simB.offsetHeight + 8 && y + nao.offsetHeight > simB.offsetTop - 8;
+    if (!bate) break;
+  }
+  nao.style.left = x + "px";
+  nao.style.top = y + "px";
+}
+addEventListener("resize", () => { nao.style.left = ""; nao.style.top = ""; });
+nao.addEventListener("mouseenter", foge);
+nao.addEventListener("touchstart", e => { e.preventDefault(); foge(); }, { passive: false });
+nao.addEventListener("click", foge);
+$("sim").onclick = () => {
+  box.style.display = "none";
+  $("final").style.display = "block";
+  confete(220);
+};
+
+/* confete */
+const cv = $("cv"), ctx = cv.getContext("2d");
+let ps = [], rodando = false;
+function ajusta() { cv.width = innerWidth; cv.height = innerHeight; }
+addEventListener("resize", ajusta); ajusta();
+function confete(q) {
+  const cores = ["#ee2b52", "#ffb347", "#2dd4bf", "#f8ebe5", "#ff7aa2"];
+  for (let i = 0; i < q; i++) ps.push({
+    x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .5,
+    vx: Math.random() * 4 - 2, vy: 2 + Math.random() * 4,
+    s: 6 + Math.random() * 8, r: Math.random() * 6, c: cores[i % cores.length]
+  });
+  if (!rodando) { rodando = true; anima(); }
+}
+function anima() {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ps.forEach(p => {
+    p.x += p.vx; p.y += p.vy; p.r += .1;
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+    ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .6);
+    ctx.restore();
+  });
+  ps = ps.filter(p => p.y < cv.height + 20);
+  if (ps.length) requestAnimationFrame(anima);
+  else { rodando = false; ctx.clearRect(0, 0, cv.width, cv.height); }
+}
+</script>
+</body>
+</html>
